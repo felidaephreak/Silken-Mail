@@ -1,0 +1,19 @@
+import { CTA } from "@/src/components/buttons/cta";
+
+export default function StyleGuide() {
+
+    
+  // List all compoennts on site
+  return (
+    <div>
+            <CTA href="/" size="sm">Home</CTA>
+    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black gap-y-4">
+
+        <h2>Buttons</h2>
+        <CTA href="testing" size="sm">Small button</CTA>
+        <CTA href="testing" size="md">Medium button</CTA>
+        <CTA href="testing" size="lg">Large button</CTA>
+    </div>
+    </div>
+  );
+}
