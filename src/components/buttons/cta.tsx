@@ -24,13 +24,17 @@ export const CTA: React.FC<CTAProps> = ({
   className = '',
   ...props
 }) => {
+
+    // Get the button styles from getButtonClasses
   const classes = getButtonClasses({ variant, size, isDisabled: disabled, className });
 
+  // Detect if the link is external or not
   const isExternal =
     external ??
     (typeof href === 'string' && /^(https?:\/\/|mailto:|tel:)/.test(href));
 
   const content = (
+    // Depending on the if the component has children passed down or it has left/right icons change how the content is rendered.
     <>
       {leftIcon && <span className="inline-flex shrink-0">{leftIcon}</span>}
       {children && <span>{children}</span>}
@@ -38,6 +42,7 @@ export const CTA: React.FC<CTAProps> = ({
     </>
   );
 
+  // If the link is external
   if (isExternal && typeof href === 'string') {
     return (
       <a
@@ -53,6 +58,7 @@ export const CTA: React.FC<CTAProps> = ({
     );
   }
 
+  // If the link is internal
   return (
     <Link
       href={disabled ? '#' : href}
