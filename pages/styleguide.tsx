@@ -1,5 +1,5 @@
 import { CTA } from "@/src/components/buttons/cta";
-
+import { Banner } from "@/src/components/banner/banner";
 export default function StyleGuide() {
 
     
@@ -14,6 +14,9 @@ export default function StyleGuide() {
         <CTA href="testing" size="md">Medium button</CTA>
         <CTA href="testing" size="lg">Large button</CTA>
     </div>
+    <h2>Banner</h2>
+    <Banner />
+     <Banner /> <Banner /> <Banner /> <Banner /> <Banner />
     </div>
   );
 }
