@@ -21,3 +21,8 @@ These are under /src/components. We currently have
     - CTA (Call to action which is just general button link navigation)
     - Button styles and variants
     - Button (other buttons that are non-link action buttons)
+
+    ### Debug cheat sheet
+    This is purely for debugging purposes only (remove once the final project is done)
+    ---------------
+    http://localhost:3000s
