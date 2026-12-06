@@ -16,7 +16,6 @@ export default function StyleGuide() {
     </div>
     <h2>Banner</h2>
     <Banner />
-     <Banner /> <Banner /> <Banner /> <Banner /> <Banner />
     </div>
   );
 }
