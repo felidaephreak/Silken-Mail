@@ -6,10 +6,10 @@ import Image from "next/image";
 export default function Home() {
   // Home page
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
+    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans">
       <main className="w-full px-10">
         <Banner title="Welcome to Silken Mail" className="bg-blue-300" />
-        <HomepageHero></HomepageHero>
+        <HomepageHero/>
           <div>
             Silken Mail service home page
           </div>
