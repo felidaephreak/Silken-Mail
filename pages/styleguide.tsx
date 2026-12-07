@@ -1,5 +1,6 @@
 import { CTA } from "@/src/components/buttons/cta";
 import { Banner } from "@/src/components/banner/banner";
+import { TextInput } from "@/src/components/input/textInput";
 export default function StyleGuide() {
 
     
@@ -16,6 +17,10 @@ export default function StyleGuide() {
     </div>
     <h2>Banner</h2>
     <Banner />
+    <div>
+      <h2>Text Input</h2>
+      <TextInput/>
+    </div>
     </div>
   );
 }
