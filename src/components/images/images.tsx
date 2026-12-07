@@ -1,6 +1,6 @@
-export function ImageRender() {
+export function ImageRender({className}: {className: string}) {
     // images component
     return (
-        <img className="h-auto max-w-full" src="/envelope.png" alt="image description"></img>
+            <img className={className} src="/envelope.png" alt="image description"></img>
     )
 }
