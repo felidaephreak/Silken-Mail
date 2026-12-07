@@ -1,9 +1,10 @@
 import { CTA } from "@/src/components/buttons/cta";
 import { Banner } from "@/src/components/banner/banner";
 import { TextInput } from "@/src/components/input/textInput";
-export default function StyleGuide() {
+import { ImageRender } from "@/src/components/images/images";
 
-    
+
+export default function StyleGuide() {
   // List all compoennts on site
   return (
     <div>
@@ -20,6 +21,10 @@ export default function StyleGuide() {
     <div>
       <h2>Text Input</h2>
       <TextInput/>
+      <div>
+        <h2>Image</h2>
+        <ImageRender/>
+      </div>
     </div>
     </div>
   );
