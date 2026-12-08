@@ -1,3 +1,5 @@
+import { CTA } from "../buttons/cta";
+import { DiscoverCard } from "../cards/discoverCard";
 import { ImageRender } from "../images/images";
 
 export function HomepageHero() {
@@ -9,6 +11,9 @@ export function HomepageHero() {
                 <h1 className="text-9xl font-bold text-center text-black font-edu">
                     Silken Mail
                 </h1>
+                <div>
+                    <DiscoverCard title="Find out THE HIDDEN SENSUAL SENSATIONS A MALE MAN CAN PROVIDE" description="What can 100+ years of ethereal sex bring to the table?" imageUrl="envelope.png" size="md"></DiscoverCard>
+                </div>
             </div>
         </div>
     )

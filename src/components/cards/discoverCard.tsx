@@ -1,8 +1,12 @@
 import { CTA } from "../buttons/cta";
 import { Card, CardSize } from "./card";
 
-export function Discovercard({ title, description, imageUrl, size }: { title: string; description: string; imageUrl: string; size: CardSize }) {
+export function DiscoverCard({ title, description, imageUrl, size }: { title: string; description: string; imageUrl: string; size: CardSize }) {
     return (
-        <Card imageUrl={imageUrl} size={size}> CLICK HERE FOR HOT DADDIES!!!1!!! NOT CLICKBAIT!!!! <CTA href="https://example.com"> click here, old sport </CTA></Card>
+        <div>
+            <Card imageUrl={imageUrl} size={size}> <h1>{title}</h1>
+            <p>{description}</p>
+                <CTA href="https://www.youtube.com/watch?v=0GnA8VYOfko"> click here!! </CTA></Card>
+        </div>
     );
 }
