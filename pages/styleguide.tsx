@@ -2,7 +2,7 @@ import { CTA } from "@/src/components/buttons/cta";
 import { Banner } from "@/src/components/banner/banner";
 import { TextInput } from "@/src/components/input/textInput";
 import { ImageRender } from "@/src/components/images/images";
-
+import { Card } from "@/src/components/cards/card";
 
 export default function StyleGuide() {
   // List all compoennts on site
@@ -25,6 +25,10 @@ export default function StyleGuide() {
         <h2>Image</h2>
         <ImageRender
         />
+        <div>
+          <h2>Card</h2>
+          <Card title="Toast" description="brown." imageUrl="/illustration2.png" />
+        </div>
       </div>
     </div>
     </div>
