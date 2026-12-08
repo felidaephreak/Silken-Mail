@@ -1,9 +1,7 @@
+import { Card } from "./card";
+
 export function Discovercard({ title, description, imageUrl, size }: { title: string; description: string; imageUrl: string; size: CardSize }) {
     return (
-        <div className={`bg-white rounded-lg shadow-md p-4 ${size === 'sm' ? 'w-48' : size === 'md' ? 'w-64' : 'w-80'}`}>
-            <img src={imageUrl} alt={title} className="w-full h-48 object-cover rounded-t-lg" />
-            <h3 className="text-lg font-semibold mt-2">{title}</h3>
-            <p className="text-gray-600 mt-1">{description}</p>
-        </div>
+        <Card title={title} description={description} imageUrl={imageUrl} size={size} />
     );
 }
