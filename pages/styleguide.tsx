@@ -9,7 +9,7 @@ export default function StyleGuide() {
   return (
     <div>
             <CTA href="/" size="sm">Home</CTA>
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans gap-y-4">
+    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black gap-y-4">
 
         <h2>Buttons</h2>
         <CTA href="testing" size="sm">Small button</CTA>
@@ -23,7 +23,8 @@ export default function StyleGuide() {
       <TextInput/>
       <div>
         <h2>Image</h2>
-        <ImageRender/>
+        <ImageRender
+        />
       </div>
     </div>
     </div>
