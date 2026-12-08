@@ -23,7 +23,7 @@ export default function StyleGuide() {
       <TextInput/>
       <div>
         <h2>Image</h2>
-        <ImageRender
+        <ImageRender className=""
         />
         <div>
           <h2>Card</h2>
