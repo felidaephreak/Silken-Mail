@@ -3,7 +3,7 @@ import { Banner } from "@/src/components/banner/banner";
 import { TextInput } from "@/src/components/input/textInput";
 import { ImageRender } from "@/src/components/images/images";
 import { Card } from "@/src/components/cards/card";
-import { Discovercard } from "@/src/components/cards/discoverCard";
+import { DiscoverCard } from "@/src/components/cards/discoverCard";
 
 export default function StyleGuide() {
   // List all compoennts on site
@@ -28,9 +28,9 @@ export default function StyleGuide() {
         />
         <div>
           <h2>Card</h2>
-          <Discovercard title="Toast" description="brown." imageUrl="/illustration2.png" size="sm"/>
-                    <Discovercard title="Toast" description="brown." imageUrl="/illustration2.png" size="md"/>
-          <Discovercard title="Toast" description="brown." imageUrl="/illustration2.png" size="lg"/>
+          <DiscoverCard title="Toast" description="brown." imageUrl="/illustration2.png" size="sm"/>
+                    <DiscoverCard title="Toast" description="brown." imageUrl="/illustration2.png" size="md"/>
+          <DiscoverCard title="Toast" description="brown." imageUrl="/illustration2.png" size="lg"/>
 
         </div>
       </div>
