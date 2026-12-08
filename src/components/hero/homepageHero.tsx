@@ -11,8 +11,16 @@ export function HomepageHero() {
                 <h1 className="text-9xl font-bold text-center text-black font-edu">
                     Silken Mail
                 </h1>
-                <div>
-                    <DiscoverCard title="Find out THE HIDDEN SENSUAL SENSATIONS A MALE MAN CAN PROVIDE" description="What can 100+ years of ethereal sex bring to the table?" imageUrl="envelope.png" size="md"></DiscoverCard>
+                <div className="flex flex-col items-center justify-center gap-4 mt-4">
+                    <DiscoverCard title="Find out THE HIDDEN SENSUAL SENSATIONS A MALE MAN CAN PROVIDE"
+                        description="What can 100+ years of ethereal sex bring to the table?"
+                        imageUrl="envelope.png"
+                        size="md"
+                        className="bg-blue-500"
+                    >
+                        
+                        
+                        </DiscoverCard>
                 </div>
             </div>
         </div>
