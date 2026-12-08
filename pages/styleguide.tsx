@@ -27,7 +27,10 @@ export default function StyleGuide() {
         />
         <div>
           <h2>Card</h2>
-          <Card title="Toast" description="brown." imageUrl="/illustration2.png" />
+          <Card title="Toast" description="brown." imageUrl="/illustration2.png" size="sm"/>
+                    <Card title="Toast" description="brown." imageUrl="/illustration2.png" size="md"/>
+          <Card title="Toast" description="brown." imageUrl="/illustration2.png" size="lg"/>
+
         </div>
       </div>
     </div>
