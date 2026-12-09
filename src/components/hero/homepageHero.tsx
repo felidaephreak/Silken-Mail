@@ -12,7 +12,7 @@ export function HomepageHero() {
                     Silken Mail
                 </h1>
                 <div className="flex flex-col items-center justify-center gap-4 mt-4">
-                    <DiscoverCard title="Find out THE HIDDEN SENSUAL SENSATIONS A *REAL* MAIL MAN CAN PROVIDE"
+                    <DiscoverCard title="Find out THE HIDDEN SENSUAL SENSATIONS A REAL MAIL MAN CAN PROVIDE"
                         description="What can 100+ years of ethereal sex bring to the table?"
                         imageUrl="envelope.png"
                         size="md"
