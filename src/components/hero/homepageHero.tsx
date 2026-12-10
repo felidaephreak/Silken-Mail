@@ -17,6 +17,7 @@ export function HomepageHero() {
                         imageUrl="envelope.png"
                         size="md"
                         className="bg-blue-500"
+                        height="h-[50dvh]"
                     >
                         
                         
