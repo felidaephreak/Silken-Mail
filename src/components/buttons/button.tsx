@@ -19,6 +19,7 @@ export const Button: React.FC<ButtonProps> = ({
   disabled = false,
   className = '',
   type = 'button',
+  onClick,
   ...props
 }) => {
   const isDisabled = disabled || isLoading;
@@ -28,6 +29,7 @@ export const Button: React.FC<ButtonProps> = ({
       type={type}
       disabled={isDisabled}
       className={getButtonClasses({ variant, size, isDisabled, className })}
+      onClick={onClick}
       {...props}
     >
       {isLoading ? (
