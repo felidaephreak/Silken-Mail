@@ -21,7 +21,7 @@ export default function StyleGuide() {
     <Banner />
     <div>
       <h2>Text Input</h2>
-      <TextInput/>
+      <TextInput placeholder="test" label="test" inputKey="test"/>
       <div>
         <h2>Image</h2>
         <ImageRender className=""

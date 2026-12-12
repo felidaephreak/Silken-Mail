@@ -1,25 +1,43 @@
 import { CTA } from "@/src/components/buttons/cta";
 import { TextInput } from "@/src/components/input/textInput";
 import { Button } from "@/src/components/buttons/button";
-import { MouseEvent } from "react";
+import { LoginResponse } from "@/app/api/user/login/route";
+import { setCookie } from "@/src/helpers/cookies";
+
+export type PayloadType = {
+    email?: string,
+    password?: string
+}
 
 export default function Login() {
 
-    const handleButtonClick = (event: MouseEvent<HTMLButtonElement>) => {
-        console.log("Clicked")
-        event.preventDefault();
+    const handleSubmit = async (formData: FormData) => {
+        const email = formData.get('emailInput');
+        const password = formData.get('passwordInput');
 
-        // Grab all form inputs cleanly via FormData
-        const form = event.currentTarget.form;
-        console.log(form)
-        if (form) {
-            const formData = new FormData(form);
+        console.log('Submitted:', email, password);
 
-            const email = formData.get('emailInput');
-            const password = formData.get('passwordInput')
+        // Format email and password into typed object that can be sent to the API.
+        const payload: PayloadType = { "email": email?.toString(), "password": password?.toString() }
+        const url = 'api/user/login'
+        
+        // Function to send the login request to the API
+        const sendLoginRequest = async (url: string, payload: PayloadType) => {
+            const res = await fetch(url, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload),
+            });
+            return res.json();
+        };
+        
+        // Send the request and wait for login pass
+        const response: LoginResponse = await sendLoginRequest(url, payload)
+        console.log("Login was: ", response.successfulLogin)
 
-            console.log('Submitted:', email, password);
-        }
+        // Set login into cookies and navigate to dashboard
+        setCookie("silkenValidLogin", response.validSessionCookie)
+
     };
 
     // About page
@@ -31,12 +49,12 @@ export default function Login() {
                     <CTA href="/" size="sm">Home</CTA>
                 </div>
                 <div>
-                    <form>
+                    <form action={handleSubmit}>
                         <TextInput inputKey="emailInput" placeholder="Email" label="Please enter your email" />
                         <div>
                             <TextInput inputKey="passwordInput" placeholder="Password" label="Please enter your password" />
                         </div>
-                        <Button variant="primary" size="md" onClick={handleButtonClick}>Login</Button>
+                        <Button variant="primary" size="md" type="submit">Login</Button>
                     </form>
                 </div>
             </main>
