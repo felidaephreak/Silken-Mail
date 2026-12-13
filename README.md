@@ -26,3 +26,6 @@ These are under /src/components. We currently have
     This is purely for debugging purposes only (remove once the final project is done)
     ---------------
     http://localhost:3000s
+
+Install docker for Linux
+- docker compose up -d
