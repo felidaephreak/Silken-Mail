@@ -20,7 +20,7 @@ export default function Login() {
         // Format email and password into typed object that can be sent to the API.
         const payload: PayloadType = { "email": email?.toString(), "password": password?.toString() }
         const url = 'api/user/login'
-        
+
         // Function to send the login request to the API
         const sendLoginRequest = async (url: string, payload: PayloadType) => {
             const res = await fetch(url, {
@@ -30,7 +30,7 @@ export default function Login() {
             });
             return res.json();
         };
-        
+
         // Send the request and wait for login pass
         const response: LoginResponse = await sendLoginRequest(url, payload)
         console.log("Login was: ", response.successfulLogin)
@@ -48,7 +48,9 @@ export default function Login() {
             <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white sm:items-start">
                 <div>
                     Silken login page. Not coded yet.
-                    <CTA href="/" size="sm">Home</CTA>
+                    <div>
+                        <CTA href="/" size="sm">Home</CTA>
+                    </div>
                 </div>
                 <div>
                     <form action={handleSubmit}>
