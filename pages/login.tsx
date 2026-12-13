@@ -34,6 +34,8 @@ export default function Login() {
         // Send the request and wait for login pass
         const response: LoginResponse = await sendLoginRequest(url, payload)
         console.log("Login was: ", response.successfulLogin)
+        console.log("Login cookie: ", response.validSessionCookie)
+        console.log("Login userID: ", response.userID)
 
         // Set login into cookies and navigate to dashboard
         setCookie("silkenValidLogin", response.validSessionCookie)
