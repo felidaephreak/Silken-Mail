@@ -29,3 +29,10 @@ These are under /src/components. We currently have
 
 Install docker for Linux
 - docker compose up -d
+
+
+Edit tables after running
+`npx drizzle-kit studio`
+
+Sync the database. Run `npm run db:push` during local development
+Use `npx drizzle-kit generate` followed by `npx drizzle-kit migrate` to track SQL migration files.
