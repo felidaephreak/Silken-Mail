@@ -1,14 +1,8 @@
-import { PayloadType } from "@/pages/login";
+import { EmailPassPayloadType, LoginResponse } from "@/src/types/common";
 import { NextResponse } from "next/server";
 
-export type LoginResponse = {
-    validSessionCookie: string
-    successfulLogin: boolean,
-    userID: string
-}
-
 export async function POST(request: Request) {
-    const payload: PayloadType = await request.json();
+    const payload: EmailPassPayloadType = await request.json();
     // Processes the request 
     console.log("Request received:", payload);
 

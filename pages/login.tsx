@@ -1,13 +1,8 @@
 import { CTA } from "@/src/components/buttons/cta";
 import { TextInput } from "@/src/components/input/textInput";
 import { Button } from "@/src/components/buttons/button";
-import { LoginResponse } from "@/app/api/user/login/route";
 import { setCookie } from "@/src/helpers/cookies";
-
-export type PayloadType = {
-    email?: string,
-    password?: string
-}
+import { EmailPassPayloadType, LoginResponse } from "@/src/types/common";
 
 export default function Login() {
 
@@ -18,11 +13,11 @@ export default function Login() {
         console.log('Submitted:', email, password);
 
         // Format email and password into typed object that can be sent to the API.
-        const payload: PayloadType = { "email": email?.toString(), "password": password?.toString() }
+        const payload: EmailPassPayloadType = { "email": email?.toString(), "password": password?.toString() }
         const url = 'api/user/login'
 
         // Function to send the login request to the API
-        const sendLoginRequest = async (url: string, payload: PayloadType) => {
+        const sendLoginRequest = async (url: string, payload: EmailPassPayloadType) => {
             const res = await fetch(url, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
