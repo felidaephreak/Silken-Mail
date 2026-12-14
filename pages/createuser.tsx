@@ -3,6 +3,8 @@ import { TextInput } from "@/src/components/input/textInput";
 import { Button } from "@/src/components/buttons/button";
 import { setCookie } from "@/src/helpers/cookies";
 import { EmailPassPayloadType, LoginResponse } from "@/src/types/common";
+import { useRouter } from 'next/navigation';
+import router from "next/router";
 
 export default function CreateUser() {
 
@@ -28,7 +30,13 @@ export default function CreateUser() {
 
         // Send the request and wait for create user response
         const response: LoginResponse = await sendCreateUserRequest(url, payload)
-        console.log("Create user was: ", response)
+        
+          // Set login into cookies and navigate to dashboard
+        if (response.successfulLogin && response.validSessionCookie) {
+            setCookie("silkenValidLogin", response.validSessionCookie)
+            // Cookie will be read on the page to determine the user
+            router.push('/dashboard');
+        }
     };
 
     // About page

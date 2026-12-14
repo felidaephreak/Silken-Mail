@@ -3,6 +3,7 @@ import { TextInput } from "@/src/components/input/textInput";
 import { Button } from "@/src/components/buttons/button";
 import { setCookie } from "@/src/helpers/cookies";
 import { EmailPassPayloadType, LoginResponse } from "@/src/types/common";
+import router from "next/router";
 
 export default function Login() {
 
@@ -33,8 +34,11 @@ export default function Login() {
         console.log("Login userID: ", response.userID)
 
         // Set login into cookies and navigate to dashboard
-        setCookie("silkenValidLogin", response.validSessionCookie)
-
+        if (response.successfulLogin && response.validSessionCookie) {
+            setCookie("silkenValidLogin", response.validSessionCookie)
+            // Cookie will be read on the page to determine the user
+            router.push('/dashboard');
+        }
     };
 
     // About page

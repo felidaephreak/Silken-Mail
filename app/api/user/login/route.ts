@@ -1,37 +1,45 @@
+import { db } from "@/src/db";
+import { userTable } from "@/src/db/schema";
 import { EmailPassPayloadType, LoginResponse } from "@/src/types/common";
 import { NextResponse } from "next/server";
+import { eq } from "drizzle-orm";
 
 export async function POST(request: Request) {
     const payload: EmailPassPayloadType = await request.json();
     // Processes the request 
     console.log("Request received:", payload);
 
-    // Start off with empty login attempt. Valid session cookie is used to allow the user to verify if they can reach that user's own pages (dashboard)
-    // That cookie will be stored on the user's browser
-    let loginSuccess = false
-    let validSessionCookie = "cookies not implemented in the backend yet"
-    let userID = ""
+    const responseData: LoginResponse = {
+        userID: undefined,
+        validSessionCookie: undefined,
+        successfulLogin: false,
+    }
 
     // Check if the user is valid
-    if (payload.email == "test" && payload.password == "123") {
-        console.log("Passed login step")
-        loginSuccess = true
-        userID = "445"
-        // Register new validSessionCookie in the db
-    } else {
-        loginSuccess = false
-    }
+    if (payload.email && payload.password) {
 
-    // Create response
-    const responseData: LoginResponse = {
-        validSessionCookie: validSessionCookie,
-        successfulLogin: loginSuccess,
-        userID: userID
-    }
+        // Search for user
+        const [existingUser] = await db
+            .select()
+            .from(userTable)
+            .where(eq(userTable.email, payload.email))
+            .limit(1);
 
-    // Send response. Spread responseData so you don't have to do response.responseData.validSessionCookie on the other side.
-    return NextResponse.json(
-        { ...responseData },
-        { status: 200 }
-    )
+        if (existingUser.password && existingUser.email) {
+            responseData.successfulLogin = true
+            responseData.validSessionCookie = existingUser.sessionCookie ?? undefined,
+                responseData.userID = existingUser.userID
+            // Send response. Spread responseData so you don't have to do response.responseData.validSessionCookie on the other side.
+            return NextResponse.json(
+                { ...responseData },
+                { status: 200 }
+            )
+        } else {
+            // Send response. Spread responseData so you don't have to do response.responseData.validSessionCookie on the other side.
+            return NextResponse.json(
+                { ...responseData },
+                { status: 400 }
+            )
+        }
+    }
 }

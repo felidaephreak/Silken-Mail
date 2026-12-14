@@ -6,7 +6,12 @@ export type EmailPassPayloadType = {
 }
 
 export type LoginResponse = {
-    validSessionCookie: string
+    userID?: string
+    validSessionCookie?: string
     successfulLogin: boolean,
-    userID: string
+}
+
+export type UserData = {
+    userID?: string
+    email?: string
 }

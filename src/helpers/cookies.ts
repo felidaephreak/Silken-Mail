@@ -6,6 +6,7 @@ export function setCookie(name: string, value: string, days = 7) {
 }
 
 export function getCookie(name: string): string | null {
+  console.log("Tring to get cookie:", name)
   const match = document.cookie.match(new RegExp(`(?:^|; )${encodeURIComponent(name)}=([^;]*)`));
   return match ? decodeURIComponent(match[1]) : null;
 }
