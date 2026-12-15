@@ -4,7 +4,7 @@ import { TextInput } from "@/src/components/input/textInput";
 import { ImageRender } from "@/src/components/images/images";
 import { Card } from "@/src/components/cards/card";
 import { DiscoverCard } from "@/src/components/cards/discoverCard";
-
+import { ProfileCard } from "@/src/components/cards/profileCard";
 export default function StyleGuide() {
   // List all compoennts on site
   return (
@@ -31,6 +31,12 @@ export default function StyleGuide() {
           <DiscoverCard title="Toast" description="brown." imageUrl="/illustration2.png" size="sm"/>
                     <DiscoverCard title="Toast" description="brown." imageUrl="/illustration2.png" size="md"/>
           <DiscoverCard title="Toast" description="brown." imageUrl="/illustration2.png" size="lg"/>
+          <div> 
+            <h2> Profile Card</h2>
+            <ProfileCard imageUrl="/illustration2.png" size="sm" email="test@example.com" uuid="123456789" />
+            <ProfileCard imageUrl="/illustration2.png" size="md" email="test@example.com" uuid="123456789" />
+            <ProfileCard imageUrl="/illustration2.png" size="lg" email="test@example.com" uuid="123456789" />
+          </div>
 
         </div>
       </div>
