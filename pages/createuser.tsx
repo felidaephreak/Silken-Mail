@@ -3,7 +3,6 @@ import { TextInput } from "@/src/components/input/textInput";
 import { Button } from "@/src/components/buttons/button";
 import { setCookie } from "@/src/helpers/cookies";
 import { EmailPassPayloadType, LoginResponse } from "@/src/types/common";
-import { useRouter } from 'next/navigation';
 import router from "next/router";
 
 export default function CreateUser() {

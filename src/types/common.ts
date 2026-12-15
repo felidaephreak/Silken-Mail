@@ -14,7 +14,7 @@ export type LoginResponse = {
 export type UserData = {
     userID?: string
     email?: string
-}
+} | undefined
 
 export type CardSize = 'sm' | 'md' | 'lg';
 
@@ -35,3 +35,13 @@ export type CardType = {
     className?: string
 }
 
+export type UserDataManagerType = {
+    userData: UserData,
+    loading?: boolean
+}
+export type FetchState = {
+    data: UserData;
+    loading: boolean;
+    token: string
+    url: string
+}
