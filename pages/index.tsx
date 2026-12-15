@@ -18,6 +18,7 @@ export default function Home() {
           <div className="flex gap-5">
             <CTA href={"/about"}>Go to about</CTA>
             <CTA href="styleguide">Go to styleguide</CTA>
+            <CTA href="dashboard"> Go to Dashboard</CTA>
           </div>
       </main>
     </div>
