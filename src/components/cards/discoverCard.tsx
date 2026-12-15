@@ -1,7 +1,8 @@
+import { DiscoverCardType } from "@/src/types/common";
 import { CTA } from "../buttons/cta";
-import { Card, CardSize } from "./card";
+import { Card } from "./card";
 
-export function DiscoverCard({ title, description, imageUrl, size, className }: { title: string; description: string; imageUrl: string; size: CardSize; className?: string}){
+export function DiscoverCard({ title, description, imageUrl, size, className }: DiscoverCardType){
     return (
         <div>
             <Card imageUrl={imageUrl} size={size} className={className}>

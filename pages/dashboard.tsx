@@ -2,9 +2,11 @@ import { CTA } from "@/src/components/buttons/cta";
 import { UserData } from "@/src/types/common";
 import { getCookie } from "@/src/helpers/cookies";
 import { useEffect, useState } from "react";
+import { ProfileCard } from "@/src/components/cards/profileCard";
 
 export default function Dashboard() {
-    const [userData, setUserData] = useState(null);
+    // Typed state that uses the shared response type from common 
+    const [userData, setUserData] = useState<UserData>();
 
     useEffect(() => {
         const token = getCookie("silkenValidLogin");
@@ -34,6 +36,7 @@ export default function Dashboard() {
                 <div>
                     You should be logged in as userID:{JSON.stringify(userData)}
                     <CTA href="/" size="sm">Home</CTA>
+                    <ProfileCard email={userData?.email || ""} size="sm" uuid={userData?.userID || ""}/> 
                 </div>
             </main>
         </div>

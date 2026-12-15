@@ -36,6 +36,8 @@ export default function StyleGuide() {
             <ProfileCard imageUrl="/illustration2.png" size="sm" email="test@example.com" uuid="123456789" />
             <ProfileCard imageUrl="/illustration2.png" size="md" email="test@example.com" uuid="123456789" />
             <ProfileCard imageUrl="/illustration2.png" size="lg" email="test@example.com" uuid="123456789" />
+            <h2>No Image</h2>
+            <ProfileCard size="lg" email="test@example.com" uuid="123456789" />
           </div>
 
         </div>
