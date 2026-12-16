@@ -11,6 +11,9 @@ export function HomepageHero() {
                 <h1 className="text-9xl font-bold text-center text-black font-edu">
                     Silken Mail
                 </h1>
+                <h2 className="font-edu text-black">
+                        Got mail? We'll deliver rain or shine!
+                </h2>
                 <div className="flex flex-col items-center justify-center gap-4 mt-4">
                     <DiscoverCard title="Find out THE HIDDEN SENSUAL SENSATIONS A REAL MAIL MAN CAN PROVIDE"
                         imageUrl="envelope.png"
